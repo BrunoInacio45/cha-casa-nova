@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { ModalHeader } from '@/components/ui/ModalHeader';
+import { Icon } from '@/components/ui/Icon';
 import { btn, field } from '@/components/ui/styles';
 import { useGuest } from '@/contexts/GuestContext';
 import { toAppError } from '@/lib/errors';
@@ -10,6 +11,11 @@ import type { GuestProfile } from '@/types/domain';
 
 interface Props {
   open: boolean;
+  /**
+   * 'device': reserva de presente. Nome e telefone ficam só neste aparelho e NÃO são enviados nem salvos.
+   * 'account' (padrão): confirmação de presença. Os dados são salvos para o casal saber quem vem.
+   */
+  mode?: 'device' | 'account';
   title: string;
   description: string;
   submitLabel?: string;
@@ -18,18 +24,20 @@ interface Props {
 }
 
 /** Pede nome completo e telefone com DDD (nada de e-mail, senha ou código). */
-export function IdentifyModal({ open, title, description, submitLabel = 'Continuar', onClose, onDone }: Props) {
+export function IdentifyModal({ open, mode = 'account', title, description, submitLabel = 'Continuar', onClose, onDone }: Props) {
   return (
     <Modal open={open} onClose={onClose} labelledBy="identify-title">
-      <IdentifyForm title={title} description={description} submitLabel={submitLabel} onClose={onClose} onDone={onDone} />
+      <IdentifyForm mode={mode} title={title} description={description} submitLabel={submitLabel} onClose={onClose} onDone={onDone} />
     </Modal>
   );
 }
 
-function IdentifyForm({ title, description, submitLabel, onClose, onDone }: Omit<Props, 'open'> & { submitLabel: string }) {
-  const { profile, identify } = useGuest();
-  const [name, setName] = useState(profile?.fullName ?? '');
-  const [phone, setPhone] = useState(profile ? maskPhone(profile.phone) : '');
+function IdentifyForm({ mode = 'account', title, description, submitLabel, onClose, onDone }: Omit<Props, 'open'> & { submitLabel: string }) {
+  const { profile, deviceProfile, identify, identifyDevice } = useGuest();
+  const isDevice = mode === 'device';
+  const initial = isDevice ? deviceProfile : (profile ?? deviceProfile);
+  const [name, setName] = useState(initial?.fullName ?? '');
+  const [phone, setPhone] = useState(initial ? maskPhone(initial.phone) : '');
   const [errors, setErrors] = useState<{ name?: string; phone?: string; form?: string }>({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -44,7 +52,8 @@ function IdentifyForm({ title, description, submitLabel, onClose, onDone }: Omit
     setErrors({});
     setSubmitting(true);
     try {
-      onDone(await identify(name, phone));
+      // Reserva: só guarda no aparelho (sem rede). Presença: salva no servidor.
+      onDone(isDevice ? identifyDevice(name, phone) : await identify(name, phone));
     } catch (err) {
       setErrors({ form: toAppError(err, 'Não foi possível salvar seus dados.').message });
       setSubmitting(false);
@@ -77,12 +86,24 @@ function IdentifyForm({ title, description, submitLabel, onClose, onDone }: Omit
           {errors.phone && <p id="id-phone-error" role="alert" className={field.error}>{errors.phone}</p>}
         </div>
         {errors.form && <p role="alert" className={field.error}>{errors.form}</p>}
+        {isDevice && (
+          <p
+            id="id-device-note"
+            className="flex items-start gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant/50 px-3.5 py-3 font-body text-body-md text-light-on-surface-variant text-pretty"
+          >
+            <Icon name="lock" className="text-[18px] mt-0.5 text-light-primary" />
+            <span>
+              <strong className="font-semibold text-light-on-surface">Seus dados não são salvos.</strong>{' '}
+              Essas informações ficam apenas neste aparelho e servem só para controlar o registro dos presentes que você reservar por aqui.
+            </span>
+          </p>
+        )}
       </div>
 
       <footer className="flex items-center justify-end gap-gutter-sm pt-2">
         <button type="button" onClick={onClose} className={btn.ghost}>Cancelar</button>
         <button type="submit" disabled={submitting} className={btn.primary}>
-          {submitting ? 'Salvando…' : submitLabel}
+          {submitting ? (isDevice ? 'Continuando…' : 'Salvando…') : submitLabel}
         </button>
       </footer>
     </form>

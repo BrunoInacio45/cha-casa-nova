@@ -17,10 +17,7 @@ tok() { printf 'C%02d' "$1" | awk '{ s=$0; while (length(s) < 43) s = s "x"; pri
 CAT=$(PS "select id from public.categories order by name limit 1")
 PROD=$(PS "insert into public.products (name, category_id) values ('Produto concorrido', '$CAT') returning id")
 PROD2=$(PS "insert into public.products (name, category_id) values ('Produto bloqueio', '$CAT') returning id")
-for i in $(seq 1 $N); do
-  PS "set role anon; select public.register_guest('$(tok $i)', 'Convidado Numero $i', '(34) 99999-00$(printf '%02d' $i)')" >/dev/null
-done
-PS "set role anon; select public.register_guest('$(tok 90)', 'Convidado Dois', '(34) 98888-0001')" >/dev/null
+# Reservas são anônimas: não é preciso cadastrar ninguém (nome/telefone) para reservar.
 
 # ---------- cenário 1: N sessões simultâneas (barreira por advisory lock) ----------
 OUT="$(mktemp -d)"

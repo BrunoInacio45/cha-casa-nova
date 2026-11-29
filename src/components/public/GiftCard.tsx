@@ -22,7 +22,8 @@ export function GiftCard({ gift, onReserve, onShowStores }: Props) {
       }`}
     >
       <div>
-        <div className="aspect-square bg-light-surface-container-low overflow-hidden relative">
+        {/* Celular/tablet: quadrada. Computador (4 por linha): mais baixa, para a imagem ocupar menos. */}
+        <div className="aspect-square lg:aspect-[4/3] bg-light-surface-container-low overflow-hidden relative">
           {gift.imageUrl && !imageFailed ? (
             <img
               src={gift.imageUrl}

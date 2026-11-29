@@ -159,13 +159,21 @@ select public.reserve_gift(:tokB, :'p1') ->> 'status' as b_reserva \gset
 select public.reserve_gift(:tokA, :'p1') ->> 'status' as a_reserva_dup \gset
 select public.reserve_gift(:tokA, :'p3') ->> 'status' as reserva_inativo \gset
 select public.reserve_gift(:tokA, gen_random_uuid()) ->> 'status' as reserva_inexistente \gset
-select public.reserve_gift('ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ', :'p2') ->> 'status' as reserva_sem_cadastro \gset
+select public.reserve_gift('curto', :'p2') ->> 'status' as reserva_token_invalido \gset
 select test.ok(:'a_reserva' = 'reserved', 'A reserva');
 select test.ok(:'b_reserva' = 'already_reserved', 'B não pode reservar o mesmo produto');
 select test.ok(:'a_reserva_dup' = 'already_yours', 'A repetindo recebe already_yours');
 select test.ok(:'reserva_inativo' = 'unavailable', 'produto inativo indisponível');
 select test.ok(:'reserva_inexistente' = 'not_found', 'produto inexistente');
-select test.ok(:'reserva_sem_cadastro' = 'guest_not_found', 'token sem cadastro não reserva');
+select test.ok(:'reserva_token_invalido' = 'invalid_token', 'token em formato inválido não reserva');
+
+-- RESERVA ANÔNIMA: o banco não grava quem reservou
+reset role;
+select test.ok((select count(*) from public.reservations where product_id = :'p1' and status = 'active') = 1, 'A tem 1 reserva ativa em p1');
+select test.ok((select guest_id is null and owner_hash is not null from public.reservations where product_id = :'p1' and status = 'active'), 'reserva nova: guest_id NULL e owner_hash preenchido');
+select test.ok(not exists (select 1 from public.reservations r join public.guests g on g.private_token_hash = r.owner_hash), 'owner_hash não bate com guests.private_token_hash (sem ligação a nome/telefone)');
+select test.ok((select count(*) from public.guests) = 2, 'reservar não cria nem altera cadastros (só A e B do RSVP/identificação)');
+set role anon;
 
 -- catálogo: reservado aparece como reservado, "is_mine" só para o dono, sem dados de pessoas
 select test.ok((select is_reserved from public.list_gifts(null) where id = :'p1'), 'p1 reservado para o público');
@@ -232,7 +240,9 @@ select test.ok((public.admin_dashboard_stats() ->> 'total_people')::int = 3, 'pe
 select test.ok((select count(*) from public.guests) = 2, 'admin lê guests');
 select test.ok((select count(*) from public.admin_list_rsvps()) = 2, 'admin lista RSVPs');
 select test.ok((select total_people from public.admin_list_rsvps() where guest_name = 'Ana Clara Souza') = 2, 'total por convidado');
-select test.ok((select reserved_by_name from public.admin_list_gift_status() where product_id = :'p1') = 'Bruno Teste', 'admin vê quem reservou');
+select test.ok((select status from public.admin_list_gift_status() where product_id = :'p1') = 'reserved', 'admin vê que p1 está reservado');
+select test.ok((select reserved_at is not null from public.admin_list_gift_status() where product_id = :'p1'), 'admin vê quando foi reservado');
+select test.ok((select to_jsonb(g)::text from public.admin_list_gift_status() g where product_id = :'p1') !~* 'bruno|ana clara|reserved_by|phone|3333|9999', 'admin NÃO vê quem reservou');
 select test.ok((select status from public.admin_list_gift_status() where product_id = :'p3') = 'hidden', 'status oculto');
 select test.ok((select status from public.admin_list_gift_status() where product_id = :'p2') = 'available', 'status disponível');
 
@@ -372,5 +382,26 @@ do $$ begin
   exception when insufficient_privilege then null; end;
 end $$;
 reset role;
+
+-- ---------- compatibilidade: reserva ANTIGA (com guest_id) continua funcionando para o dono ----------
+insert into public.reservations (product_id, guest_id)
+  select :'p4', g.id from public.guests g where g.private_token_hash = private.hash_token(:tokA);
+reset role; set role anon;
+select test.ok((select is_mine from public.list_gifts(:tokA) where id = :'p4'), 'reserva antiga: dono reconhecido');
+select test.ok((select not is_mine from public.list_gifts(:tokB) where id = :'p4'), 'reserva antiga: outro não é dono');
+select test.ok((select count(*) from public.list_my_gifts(:tokA) where product_id = :'p4') = 1, 'reserva antiga aparece em Meus presentes');
+select public.reserve_gift(:tokB, :'p4') ->> 'status' as legado_b \gset
+select public.reserve_gift(:tokA, :'p4') ->> 'status' as legado_a \gset
+select test.ok(:'legado_b' = 'already_reserved' and :'legado_a' = 'already_yours', 'reserva antiga bloqueia outros e reconhece o dono');
+select reservation_id as res_legado from public.list_my_gifts(:tokA) where product_id = :'p4' \gset
+select public.cancel_reservation(:tokB, :'res_legado') ->> 'status' as legado_cancel_b \gset
+select public.cancel_reservation(:tokA, :'res_legado') ->> 'status' as legado_cancel_a \gset
+select test.ok(:'legado_cancel_b' = 'not_found' and :'legado_cancel_a' = 'canceled', 'reserva antiga: só o dono cancela');
+-- token válido, sem nenhum cadastro, consegue reservar (anônimo) e cancelar
+select public.reserve_gift('ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ', :'p4') ->> 'status' as anon_reserva \gset
+select test.ok(:'anon_reserva' = 'reserved', 'quem nunca se cadastrou consegue reservar');
+select test.ok((select count(*) from public.list_my_gifts('ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ')) = 1, 'e vê a própria reserva');
+reset role;
+select test.ok((select count(*) from public.guests) = 2, 'nenhum cadastro novo foi criado');
 
 \echo 'OK: seguranca e regras'

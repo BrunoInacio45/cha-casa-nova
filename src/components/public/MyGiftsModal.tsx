@@ -20,7 +20,7 @@ export function MyGiftsModal() {
 }
 
 function MyGiftsContent({ onClose }: { onClose: () => void }) {
-  const { profile, token, myGifts, refreshMyGifts } = useGuest();
+  const { deviceProfile, token, myGifts, refreshMyGifts } = useGuest();
   const toast = useToast();
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -47,7 +47,7 @@ function MyGiftsContent({ onClose }: { onClose: () => void }) {
       <ModalHeader
         id="my-gifts-title"
         title="Meus presentes"
-        description={profile ? `Presentes reservados por ${profile.fullName}` : 'Seus presentes reservados'}
+        description={deviceProfile ? `Presentes reservados por ${deviceProfile.fullName} neste aparelho` : 'Presentes reservados neste aparelho'}
         onClose={onClose}
       />
       <div className="flex flex-col gap-gutter-sm max-h-[60vh] overflow-y-auto">

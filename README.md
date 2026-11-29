@@ -4,7 +4,7 @@ Site do chá de casa nova: convite, confirmação de presença (RSVP), lista de 
 
 - **Frontend:** React 18 + TypeScript + Vite + Tailwind CSS (visual fiel ao protótipo do Google Stitch, em `referencia-stitch/`).
 - **Backend:** Supabase direto do navegador (PostgreSQL, Auth, Storage, RLS e funções SQL). Não existe servidor próprio.
-- **Convidados não têm conta.** São identificados por nome + telefone + um código privado aleatório guardado no navegador (no banco fica só o hash).
+- **Convidados não têm conta.** Quem confirma presença é identificado por nome + telefone + um código privado aleatório guardado no navegador (no banco fica só o hash). **Reservas de presentes são anônimas**: o banco guarda apenas um hash do código do navegador (nome e telefone digitados ao reservar ficam só no aparelho, nunca são enviados).
 
 ## O que o site faz
 
@@ -17,7 +17,7 @@ Site do chá de casa nova: convite, confirmação de presença (RSVP), lista de 
 - Dashboard com 4 indicadores e atalhos; configuração da chave PIX e do QR Code.
 - `/admin/presentes`: cadastro, edição e exclusão de presentes, categorias, upload de imagem ou URL e vários links de lojas por presente.
 - `/admin/convidados`: quem confirmou, telefone, acompanhantes e total de pessoas.
-- `/admin/lista`: status de cada presente e quem reservou.
+- `/admin/lista`: status de cada presente (disponível / reservado / oculto), sem mostrar quem reservou.
 
 ## Pré-requisitos
 
@@ -50,8 +50,9 @@ Variáveis de ambiente (`.env`):
    3. `20261124120200_security.sql` RLS e permissões
    4. `20261124120300_storage.sql` bucket `gift-images` e suas políticas
    5. `20261128120000_estimated_price.sql` campo **preço estimado** dos presentes
+   6. `20261128130000_anonymous_reservations.sql` **reservas anônimas** (o banco deixa de guardar quem reservou)
 
-   > **Projeto já em uso?** Rode **apenas** o arquivo 5 (`20261128120000_estimated_price.sql`) no SQL Editor. Ele só adiciona a coluna `estimated_price` (vazia) e recria as funções `list_gifts` e `admin_save_product`; nenhum dado é alterado ou apagado.
+   > **Projeto já em uso?** Rode **apenas** os arquivos que ainda não rodou (5 e 6) no SQL Editor. Eles só acrescentam colunas opcionais e recriam funções; nenhum dado é alterado ou apagado.
 2. **Desligar o cadastro público.** Authentication → Sign In / Providers → Email → desative **Allow new users to sign up** (e mantenha os outros provedores desligados). Assim ninguém consegue criar conta no seu projeto.
 3. **Criar o administrador.** Authentication → Users → **Add user** → informe e-mail e senha (marque *Auto Confirm User*). Depois, no SQL Editor:
    ```sql
@@ -91,20 +92,17 @@ npm run test:db     # banco: segurança (RLS), regras e reserva concorrente (30 
 - O convidado **perde o acesso aos próprios registros** (reservas e confirmação) se limpar os dados do navegador ou trocar de aparelho. O casal consegue ver e ajustar tudo pelo painel.
 - Presente com histórico de reservas não é apagado: é **ocultado** para preservar o histórico. Categoria com presentes não pode ser excluída.
 
-## Publicar no GitHub Pages
+## Preparar o deploy (ainda não feito)
 
-O workflow `.github/workflows/deploy.yml` testa, gera o build e publica a cada push na branch `main`.
+O build é estático (`npm run build` gera `dist/`). Para publicar na Vercel mais tarde:
 
-> **Repositório privado exige GitHub Pro ou superior.** No plano gratuito o Pages só publica repositórios públicos. O site publicado é público nos dois casos.
-
-1. Crie o repositório **privado** no GitHub e envie o código.
-2. Settings → Pages → *Source*: **GitHub Actions**.
-3. Settings → Secrets and variables → Actions → aba **Variables**: crie `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (mesmos valores do `.env`; nunca a `service_role`).
-4. Actions → *Publicar no GitHub Pages* → **Run workflow**.
-
-**Domínio próprio:** informe-o em Settings → Pages → *Custom domain*, configure o DNS no registrador e rode o workflow de novo (o caminho base muda de `/repositorio/` para `/`). Faça isso **antes de enviar o convite**: a identificação do convidado fica no navegador, por endereço.
-
-O workflow copia `index.html` para `404.html`, para que `/presentes` e `/admin` abram direto. Nesses acessos o servidor responde com status 404, mas a página funciona.
+1. Importe o repositório; framework **Vite**, build `npm run build`, saída `dist`.
+2. Cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` nas variáveis do projeto.
+3. Adicione uma regra de *rewrite* de todas as rotas para `/index.html` (é uma SPA), por exemplo em `vercel.json`:
+   ```json
+   { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+   ```
+4. No Supabase, em Authentication → URL Configuration, informe o domínio final.
 
 ## Estrutura
 

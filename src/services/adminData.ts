@@ -38,8 +38,6 @@ export async function listAdminGiftStatus(): Promise<AdminGiftRow[]> {
       categoryName: r.category_name,
       active: r.active,
       status: r.status,
-      reservedByName: r.reserved_by_name,
-      reservedByPhone: r.reserved_by_phone,
     };
   });
 }

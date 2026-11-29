@@ -11,20 +11,20 @@ const navIdle = `${navLink} text-light-on-surface-variant hover:bg-light-surface
 
 /** Cabeçalho, rodapé e "Meus presentes" compartilhados pelas páginas públicas. */
 export function PublicLayout() {
-  const { profile, myGifts, openMyGifts, ready } = useGuest();
+  const { deviceProfile, myGifts, openMyGifts, ready } = useGuest();
   const location = useLocation();
   const navigate = useNavigate();
 
   // Compatível com o link do Stitch: /presentes?meus-presentes=1 abre a janela direto.
   useEffect(() => {
-    if (!ready || !profile) return;
+    if (!ready || !deviceProfile) return;
     const params = new URLSearchParams(location.search);
     if (params.get('meus-presentes') === '1') {
       openMyGifts();
       params.delete('meus-presentes');
       navigate({ pathname: location.pathname, search: params.toString() }, { replace: true });
     }
-  }, [ready, profile, location.search, location.pathname, navigate, openMyGifts]);
+  }, [ready, deviceProfile, location.search, location.pathname, navigate, openMyGifts]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -40,7 +40,7 @@ export function PublicLayout() {
             <NavLink to="/presentes" className={({ isActive }) => (isActive ? navActive : navIdle)}>
               Lista de presentes
             </NavLink>
-            {profile && (
+            {deviceProfile && (
               <button
                 type="button"
                 onClick={openMyGifts}

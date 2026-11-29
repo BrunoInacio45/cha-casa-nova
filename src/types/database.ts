@@ -89,7 +89,7 @@ export interface Database {
         Args: Record<string, never>;
         Returns: {
           product_id: string; product_name: string; category_name: string; active: boolean;
-          status: string; reserved_by_name: string | null; reserved_by_phone: string | null;
+          status: string;
           reserved_at: string | null;
         }[];
       };

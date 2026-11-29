@@ -29,7 +29,7 @@ function Kpi({ title, icon, value, note, loading }: { title: string; icon: IconN
 const shortcuts: { to: string; icon: IconName; title: string; text: string }[] = [
   { to: '/admin/presentes', icon: 'add_box', title: 'Cadastrar presentes', text: 'Adicione novos itens, fotos, categorias e links de lojas online.' },
   { to: '/admin/convidados', icon: 'group', title: 'Lista de convidados', text: 'Veja quem já confirmou presença, telefones e acompanhantes.' },
-  { to: '/admin/lista', icon: 'checklist', title: 'Visualizar lista de presentes', text: 'Confira o status de cada item e quem reservou cada presente.' },
+  { to: '/admin/lista', icon: 'checklist', title: 'Visualizar lista de presentes', text: 'Confira quais presentes estão disponíveis e quais já foram reservados.' },
 ];
 
 /** Dashboard: 4 indicadores, 3 atalhos e a configuração do PIX. */

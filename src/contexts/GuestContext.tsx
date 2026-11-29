@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { clearToken, getOrCreateToken, getStoredToken } from '@/lib/guestToken';
+import { getOrCreateToken, getStoredToken } from '@/lib/guestToken';
+import { getDeviceProfile, saveDeviceProfile } from '@/lib/deviceProfile';
+import { normalizePhone } from '@/lib/phone';
 import { cancelRsvp as cancelRsvpService, saveRsvp as saveRsvpService } from '@/services/rsvp';
 import { getMyProfile, registerGuest } from '@/services/guests';
 import { listMyGifts } from '@/services/gifts';
@@ -10,7 +12,13 @@ interface GuestContextValue {
   ready: boolean;
   /** Token privado deste navegador (null se a pessoa ainda não se identificou). */
   token: string | null;
+  /** Cadastro de quem confirmou presença (único dado pessoal guardado no servidor). */
   profile: GuestProfile | null;
+  /**
+   * Nome e telefone usados para identificar, NESTE aparelho, as reservas de presentes.
+   * Ficam só no navegador (nunca vão para o servidor). Cai para o cadastro da presença, se houver.
+   */
+  deviceProfile: GuestProfile | null;
   rsvp: Rsvp | null;
   myGifts: MyGift[];
   /** Muda a cada atualização de "Meus presentes": a lista pública recarrega com ela. */
@@ -18,7 +26,10 @@ interface GuestContextValue {
   myGiftsOpen: boolean;
   openMyGifts: () => void;
   closeMyGifts: () => void;
+  /** Cadastra no servidor (confirmação de presença). */
   identify: (fullName: string, phone: string) => Promise<GuestProfile>;
+  /** Guarda nome/telefone só neste aparelho (reservas de presentes): não chama o servidor. */
+  identifyDevice: (fullName: string, phone: string) => GuestProfile;
   refreshMyGifts: () => Promise<void>;
   saveRsvp: (companions: string[]) => Promise<void>;
   cancelRsvp: () => Promise<void>;
@@ -30,6 +41,7 @@ export function GuestProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [token, setToken] = useState<string | null>(() => getStoredToken());
   const [profile, setProfile] = useState<GuestProfile | null>(null);
+  const [localProfile, setLocalProfile] = useState<GuestProfile | null>(() => getDeviceProfile());
   const [rsvp, setRsvp] = useState<Rsvp | null>(null);
   const [myGifts, setMyGifts] = useState<MyGift[]>([]);
   const [giftsVersion, setGiftsVersion] = useState(0);
@@ -47,15 +59,11 @@ export function GuestProvider({ children }: { children: ReactNode }) {
       try {
         const [me, gifts] = await Promise.all([getMyProfile(stored), listMyGifts(stored)]);
         if (cancelled) return;
-        if (!me.guest) {
-          // O servidor não conhece este token (ex.: banco recriado): recomeça sem identificação.
-          clearToken();
-          setToken(null);
-        } else {
-          setProfile(me.guest);
-          setRsvp(me.rsvp);
-          setMyGifts(gifts);
-        }
+        // Quem só reservou presentes não tem cadastro no servidor (reservas são anônimas): o token
+        // continua valendo, só não há perfil/presença para mostrar.
+        setProfile(me.guest);
+        setRsvp(me.rsvp);
+        setMyGifts(gifts);
       } catch {
         /* sem conexão: mantém o token e tenta de novo na próxima ação */
       } finally {
@@ -81,6 +89,15 @@ export function GuestProvider({ children }: { children: ReactNode }) {
     return saved;
   }, []);
 
+  const identifyDevice = useCallback((fullName: string, phone: string) => {
+    const saved: GuestProfile = { fullName: fullName.trim().replace(/\s+/g, ' '), phone: normalizePhone(phone) };
+    const current = getOrCreateToken();
+    saveDeviceProfile(saved);
+    setToken(current);
+    setLocalProfile(saved);
+    return saved;
+  }, []);
+
   const saveRsvp = useCallback(async (companions: string[]) => {
     const current = getStoredToken();
     if (!current) throw new Error('Sem identificação.');
@@ -96,12 +113,12 @@ export function GuestProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<GuestContextValue>(
     () => ({
-      ready, token, profile, rsvp, myGifts, giftsVersion, myGiftsOpen,
+      ready, token, profile, deviceProfile: localProfile ?? profile, rsvp, myGifts, giftsVersion, myGiftsOpen,
       openMyGifts: () => setMyGiftsOpen(true),
       closeMyGifts: () => setMyGiftsOpen(false),
-      identify, refreshMyGifts, saveRsvp, cancelRsvp,
+      identify, identifyDevice, refreshMyGifts, saveRsvp, cancelRsvp,
     }),
-    [ready, token, profile, rsvp, myGifts, giftsVersion, myGiftsOpen, identify, refreshMyGifts, saveRsvp, cancelRsvp],
+    [ready, token, profile, localProfile, rsvp, myGifts, giftsVersion, myGiftsOpen, identify, identifyDevice, refreshMyGifts, saveRsvp, cancelRsvp],
   );
 
   return <GuestContext.Provider value={value}>{children}</GuestContext.Provider>;

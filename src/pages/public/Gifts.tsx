@@ -13,10 +13,6 @@ import { StateMessage } from '@/components/ui/States';
 import { EVENT } from '@/config/event';
 import type { Gift } from '@/types/domain';
 
-const chip = 'filter-chip px-4 py-2 rounded-full font-label text-label-md transition-colors duration-state-change';
-const chipOn = `${chip} bg-light-primary text-light-on-primary`;
-const chipOff = `${chip} bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 hover:bg-light-surface-container`;
-
 /** Lista de presentes (grade de cards). Layout do Stitch: lista_de_presentes_presentes.html. */
 /** Ordem do protótipo para as categorias padrão; as criadas depois vêm em ordem alfabética. */
 const CATEGORY_ORDER = ['Cozinha', 'Banheiro', 'Quarto', 'Lavanderia', 'Sala', 'Outros'];
@@ -28,7 +24,7 @@ function byCategoryOrder(a: { name: string }, b: { name: string }): number {
 }
 
 export function Gifts() {
-  const { token, profile, ready, giftsVersion } = useGuest();
+  const { token, deviceProfile, ready, giftsVersion } = useGuest();
   const { data: gifts, loading, error, reload } = useAsync(() => listGifts(token), [token, ready, giftsVersion]);
 
   const [filters, setFilters] = useState<GiftFilters>(DEFAULT_FILTERS);
@@ -55,20 +51,19 @@ export function Gifts() {
   // Se a categoria escolhida deixou de existir na lista, volta para "Todos".
   const activeCategory = filters.category !== 'all' && !categories.some((c) => c.id === filters.category) ? 'all' : filters.category;
   const effective = useMemo<GiftFilters>(() => ({ ...filters, category: activeCategory }), [filters, activeCategory]);
-  const setCategory = useCallback((id: string) => setFilters((f) => ({ ...f, category: id })), []);
   const clearFilters = useCallback(() => setFilters((f) => ({ ...DEFAULT_FILTERS, sort: f.sort })), []);
   const visible = useMemo(() => applyGiftFilters(gifts ?? [], effective), [gifts, effective]);
   const someWithoutPrice = useMemo(() => (gifts ?? []).some((g) => g.estimatedPrice === null), [gifts]);
 
   const handleReserve = useCallback(
     (gift: Gift) => {
-      if (profile) setReserving(gift);
+      if (deviceProfile) setReserving(gift);
       else {
         setPending(gift);
         setIdentifyOpen(true);
       }
     },
-    [profile],
+    [deviceProfile],
   );
 
   const firstLoad = loading && !gifts;
@@ -87,24 +82,10 @@ export function Gifts() {
         </p>
       </section>
 
-      {categories.length > 0 && (
-        <section aria-label="Filtrar por categoria" className="mb-8">
-          <div className="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" aria-pressed={activeCategory === 'all'} onClick={() => setCategory('all')} className={activeCategory === 'all' ? chipOn : chipOff}>
-              Todos
-            </button>
-            {categories.map((c) => (
-              <button key={c.id} type="button" aria-pressed={activeCategory === c.id} onClick={() => setCategory(c.id)} className={activeCategory === c.id ? chipOn : chipOff}>
-                {c.name}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
       {(gifts ?? []).length > 0 && (
         <GiftFiltersBar
           filters={effective}
+          categories={categories}
           onChange={setFilters}
           onClear={clearFilters}
           resultCount={visible.length}
@@ -114,10 +95,10 @@ export function Gifts() {
 
       <section aria-label="Catálogo de presentes" aria-busy={loading} className="mb-14">
         {firstLoad ? (
-          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 gap-gutter-md sm:gap-gutter-lg" role="status" aria-label="Carregando presentes">
-            {Array.from({ length: 6 }, (_, i) => (
+          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-4 gap-gutter-md sm:gap-gutter-lg lg:gap-gutter-md" role="status" aria-label="Carregando presentes">
+            {Array.from({ length: 8 }, (_, i) => (
               <div key={i} className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden animate-pulse-soft">
-                <div className="aspect-square bg-light-surface-container-low" />
+                <div className="aspect-square lg:aspect-[4/3] bg-light-surface-container-low" />
                 <div className="p-4 flex flex-col gap-gutter-sm">
                   <div className="h-4 w-3/4 rounded bg-light-surface-container" />
                   <div className="h-3 w-full rounded bg-light-surface-container-low" />
@@ -139,7 +120,7 @@ export function Gifts() {
             Nenhum presente combina com esses filtros. Tente outra busca ou veja a lista completa.
           </StateMessage>
         ) : (
-          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 gap-gutter-md sm:gap-gutter-lg items-stretch">
+          <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-4 gap-gutter-md sm:gap-gutter-lg lg:gap-gutter-md items-stretch">
             {visible.map((gift) => (
               <GiftCard key={gift.id} gift={gift} onReserve={handleReserve} onShowStores={setStoresFor} />
             ))}
@@ -151,8 +132,9 @@ export function Gifts() {
 
       <IdentifyModal
         open={identifyOpen}
+        mode="device"
         title="Antes de reservar"
-        description="Informe seu nome e telefone para sabermos quem vai levar esse presente."
+        description="Informe seu nome e telefone para registrar suas reservas neste aparelho."
         onClose={() => { setIdentifyOpen(false); setPending(null); }}
         onDone={() => {
           setIdentifyOpen(false);

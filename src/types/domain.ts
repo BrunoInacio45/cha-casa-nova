@@ -94,8 +94,6 @@ export interface AdminGiftRow {
   categoryName: string;
   active: boolean;
   status: 'available' | 'reserved' | 'hidden';
-  reservedByName: string | null;
-  reservedByPhone: string | null;
 }
 
-export type ReserveResult = 'reserved' | 'already_yours' | 'already_reserved' | 'unavailable' | 'not_found' | 'guest_not_found';
+export type ReserveResult = 'reserved' | 'already_yours' | 'already_reserved' | 'unavailable' | 'not_found' | 'guest_not_found' | 'invalid_token';

@@ -64,7 +64,7 @@ export async function reserveGift(token: string, productId: string): Promise<Res
     'Não foi possível reservar o presente.',
   );
   const status = statusOf(data);
-  const known: ReserveResult[] = ['reserved', 'already_yours', 'already_reserved', 'unavailable', 'not_found', 'guest_not_found'];
+  const known: ReserveResult[] = ['reserved', 'already_yours', 'already_reserved', 'unavailable', 'not_found', 'guest_not_found', 'invalid_token'];
   if (!known.includes(status as ReserveResult)) throw new AppError('Resposta inesperada do servidor.', status);
   return status as ReserveResult;
 }
