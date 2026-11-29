@@ -27,6 +27,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const wasAdmin = useRef(false);
   const signingOut = useRef(false);
+  // O Supabase reemite a sessão ao voltar para a aba: só a troca de usuário refaz a checagem.
+  const userId = session?.user.id ?? null;
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -45,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!sessionLoaded) return;
-    if (!session) {
+    if (!userId) {
       wasAdmin.current = false;
       setStatus('anonymous');
       return;
@@ -64,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [session, sessionLoaded]);
+  }, [userId, sessionLoaded]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
