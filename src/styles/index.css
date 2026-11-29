@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-light-surface text-light-on-surface font-body antialiased;
+  }
+  /* Foco sempre visível (teclado) em links, botões e controles. */
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid theme('colors.light-primary');
+    outline-offset: 2px;
+  }
+  ::selection {
+    @apply bg-light-secondary-container text-light-on-secondary-container;
+  }
+}
+
+/* Fundo escurecido atrás dos modais (igual ao Stitch). */
+dialog::backdrop {
+  background-color: rgba(27, 28, 26, 0.45);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Entrada suave dos modais (surface-enter do design system). */
+@keyframes surfaceEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+dialog[open] {
+  animation: surfaceEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Esqueleto de carregamento. */
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-pulse-soft {
+  animation: pulseSoft 1.6s ease-in-out infinite;
+}
+
+/* Respeita quem prefere menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

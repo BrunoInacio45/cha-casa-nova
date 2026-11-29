@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Presentes — Bruno &amp; Wdi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#435849',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5B7060',
+        'light-on-primary-container': '#DBF3DF',
+        'light-secondary': '#586059',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE5DB',
+        'light-on-secondary-container': '#2A322C',
+        'light-tertiary': '#694B4E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE7E9',
+        'light-on-tertiary-container': '#43292D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F1',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E4E2E0',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DFE4DD',
+        'light-on-surface-variant': '#434843',
+        'light-outline': '#737873',
+        'light-outline-variant': '#C3C8C1',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0EE',
+        'light-inverse-primary': '#B5CCB9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    dialog::backdrop {
+      background-color: rgba(27, 28, 26, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Public Header (shell parity with ConviteInicio) -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/40">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../convite-inicio/ConviteInicio.html" class="font-headline text-title-md text-light-on-surface tracking-tight flex items-center gap-gutter-xs">
+          <span>Bruno &amp; Wdi</span>
+        </a>
+        <nav aria-label="Navegação principal" class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <a href="../convite-inicio/ConviteInicio.html" class="px-3 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            Início
+          </a>
+          <a href="ListaDePresentes.html" aria-current="page" class="px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md transition-colors duration-state-change">
+            Lista de presentes
+          </a>
+          <button id="nav-my-gifts-btn" type="button" class="hidden px-3 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change items-center gap-1">
+            <span>Meus presentes</span>
+            <span id="nav-my-gifts-count" class="inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin sm:px-gutter-lg py-8 sm:py-12">
+
+      <!-- Page Header -->
+      <section class="max-w-2xl mb-8">
+        <p class="font-label text-label-md uppercase tracking-widest text-light-primary mb-2">
+          Bruno &amp; Wdi · Chá de Casa Nova
+        </p>
+        <h1 class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface text-balance mb-3">
+          Uma ajudinha para o nosso novo cantinho
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          Separamos algumas sugestões de coisas que vão fazer parte dessa nova fase. Escolha o que mais gostar!
+        </p>
+      </section>
+
+      <!-- Category Filter Chips -->
+      <section aria-label="Filtrar por categoria" class="mb-8">
+        <div id="category-filters" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-category="Todos" aria-pressed="true" class="filter-chip px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">Todos</button>
+          <button type="button" data-category="Cozinha" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Cozinha</button>
+          <button type="button" data-category="Banheiro" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Banheiro</button>
+          <button type="button" data-category="Quarto" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Quarto</button>
+          <button type="button" data-category="Lavanderia" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Lavanderia</button>
+          <button type="button" data-category="Sala" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Sala</button>
+          <button type="button" data-category="Outros" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Outros</button>
+        </div>
+      </section>
+
+      <!-- Gift Catalog Grid -->
+      <section aria-label="Catálogo de presentes" class="mb-14">
+        <div id="gifts-grid" class="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 gap-gutter-md sm:gap-gutter-lg items-stretch">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Secondary PIX Section -->
+      <section aria-label="Presente via PIX" class="bg-light-surface-container-low border border-light-outline-variant/60 rounded-xl p-6 sm:p-8 max-w-2xl mx-auto text-center">
+        <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/50 text-light-primary flex items-center justify-center mx-auto mb-3" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface mb-2">
+          Prefere nos presentear com um PIX?
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mb-5 text-pretty">
+          Se preferir contribuir com qualquer valor para nossa casa nova, nossa chave está logo abaixo.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-gutter-sm">
+          <div class="w-full sm:w-auto px-4 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 font-mono text-mono-md text-light-on-surface select-all">
+            brunoewdi.casanova@pix.exemplo
+          </div>
+          <button id="copy-pix-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            <span id="copy-pix-label">Copiar chave PIX</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-low/50 py-6">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+        <p class="font-body text-body-md">Bruno &amp; Wdi · Chá de Casa Nova · 09 jan 2027</p>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+          <span>Área do casal</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Identificação do Convidado -->
+  <dialog id="modal-identify" class="w-[calc(100%-2rem)] max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 text-light-on-surface shadow-lg m-auto">
+    <form id="form-identify" class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Antes de reservar</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Informe seu nome e telefone para sabermos quem vai levar esse presente.
+          </p>
+        </div>
+        <button type="button" data-close-modal="modal-identify" aria-label="Fechar janela" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="id-name" class="font-label text-label-md text-light-on-surface">Nome completo</label>
+          <input id="id-name" type="text" required placeholder="Ex.: Ana Clara Souza" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="id-phone" class="font-label text-label-md text-light-on-surface">Telefone com DDD</label>
+          <input id="id-phone" type="tel" required placeholder="(11) 99999-9999" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-2">
+        <button type="button" data-close-modal="modal-identify" class="px-4 py-2.5 rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container">
+          Cancelar
+        </button>
+        <button type="submit" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Continuar
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal: Confirmar Reserva -->
+  <dialog id="modal-reserve" class="w-[calc(100%-2rem)] max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 text-light-on-surface shadow-lg m-auto">
+    <div id="reserve-confirm-view" class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Reservar presente</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Você está reservando <strong id="reserve-item-name" class="text-light-on-surface"></strong>.
+          </p>
+        </div>
+        <button type="button" data-close-modal="modal-reserve" aria-label="Fechar janela" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-2">
+        <button type="button" data-close-modal="modal-reserve" class="px-4 py-2.5 rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container">
+          Voltar
+        </button>
+        <button id="confirm-reserve-btn" type="button" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Confirmar reserva
+        </button>
+      </footer>
+    </div>
+
+    <div id="reserve-success-view" class="hidden flex-col items-center text-center gap-gutter-md py-3">
+      <div class="w-12 h-12 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+      </div>
+      <div>
+        <h3 class="font-headline text-headline-md text-light-on-surface mb-2">Tudo certo!</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Combinado! Esse presente já está reservado por você. Obrigado pelo carinho! ❤️
+        </p>
+      </div>
+      <button type="button" data-close-modal="modal-reserve" class="w-full py-2.5 px-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        Continuar vendo a lista
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Onde encontrar? -->
+  <dialog id="modal-stores" class="w-[calc(100%-2rem)] max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 text-light-on-surface shadow-lg m-auto">
+    <div class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Onde encontrar?</h2>
+          <p id="stores-item-name" class="font-body text-body-md text-light-on-surface-variant mt-1"></p>
+        </div>
+        <button type="button" data-close-modal="modal-stores" aria-label="Fechar janela" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="stores-list" class="flex flex-col gap-gutter-sm">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Meus Presentes -->
+  <dialog id="modal-my-gifts" class="w-[calc(100%-2rem)] max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 text-light-on-surface shadow-lg m-auto">
+    <div class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Meus presentes</h2>
+          <p id="my-gifts-subtitle" class="font-body text-body-md text-light-on-surface-variant mt-1"></p>
+        </div>
+        <button type="button" data-close-modal="modal-my-gifts" aria-label="Fechar janela" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="my-gifts-list" class="flex flex-col gap-gutter-sm max-h-[530px] overflow-y-auto" data-stitch-vh="max-h-[530px]===max-h-[60vh]">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="a026cf381fd4359f===../../images/prod_cafeteira.jpg|||bf8c55b249664fee===../../images/prod_jogo_toalhas.jpg|||8d247eab2c7403f4===../../images/prod_liquidificador.jpg|||0f5defe41729e7d1===../../images/prod_jogo_lencol.jpg|||a9710e6dd0b41208===../../images/prod_cesto_roupas.jpg|||2e2d577c9e1f12aa===../../images/prod_manta_sofa.jpg|||2e40eba5c28b2f6a===../../images/prod_taca_vinho.jpg|||9816b3b307c2d2a6===../../images/prod_tabua_queijo.jpg">
+    (function () {
+      const PRODUCTS = [
+        {
+          id: 'p1',
+          name: 'Kit Café Passado',
+          description: 'Chaleira bico de ganso preta fosca com coador cerâmico.',
+          category: 'Cozinha',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAin06JcGI1XlPWtQN13SSgJSjpQOnWXgy9OwaiCzKKKfsuCnC-1dCCjsV_TlltiL3pKUk_8wbHfj2XWc_k2OwFLAxjBb9fIYAomP9nha-HLy5rjX7aMuY8sHwVpj2EJteJEJrnpN5BIkaC8HV8wXpOT7ik2hBUypkY7gDC-rKbG8lcztXZWAjKALCQutfRRy8ScHjGkaqNbCQBgIxuKEN3CHBbA1rdUHvPm-uiUIzDe94IxVPw9GxgRA',
+          reservedBy: null,
+          stores: [
+            { name: 'Amazon Brasil', url: 'https://www.amazon.com.br' },
+            { name: 'Mercado Livre', url: 'https://www.mercadolivre.com.br' }
+          ]
+        },
+        {
+          id: 'p2',
+          name: 'Jogo de Toalhas Waffle',
+          description: 'Conjunto 4 peças em algodão orgânico nos tons areia e sálvia.',
+          category: 'Banheiro',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCmYLtZ-5TtR1ZtazyBGffOlapBXAbmqAIsFNJILK9ItZVPaXE1zJ-e0b3gYf7_60PjJgZvHxsSKX0Qge33Eku1Xj03OsnZK2izswiprvJyfvok8R9ObeKRtyoI5XN2-6qd2D0QDk79lpvydKNEUnN29_XBsxjKeVtou6cHmAKt288hguTs0_6IInC-yDZ0wzgjAI3rW7L9sBpFTLtC4SRrf1pvZKzgbmBr7_am8eTeaUFDufsdwFCle86pgw',
+          reservedBy: 'Mariana Silva',
+          stores: [
+            { name: 'Tok&Stok', url: 'https://www.tokstok.com.br' },
+            { name: 'Zelo', url: 'https://www.zelo.com.br' }
+          ]
+        },
+        {
+          id: 'p3',
+          name: 'Liquidificador Minimalista',
+          description: 'Jarra de vidro resistente e acabamento creme fosco.',
+          category: 'Cozinha',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBQ4HonOWjWPxAY4cg2ReKKQvsBhgd-xUXMHrzG5sadDBYe9QcObeO_dw12vNqpXS_Kbd5mi-SofRjD3-1h2GemRiH2W-oqj8RonFr_ghw-BZ_UwMbPK7fpbvuV419LnDbK8QBRS_nj70eio83uq938x2qz6P30H6U6lLeD8KYzvYjXrtbYmttcW3A4g_wPFsOEHYAXSVYdb_pTt4kZQ2C3I57p0auzQwRNYOEqS_xH4s3zp39vvcWfIi5Lx6at',
+          reservedBy: null,
+          stores: [
+            { name: 'Amazon Brasil', url: 'https://www.amazon.com.br' },
+            { name: 'Magazine Luiza', url: 'https://www.magazineluiza.com.br' }
+          ]
+        },
+        {
+          id: 'p4',
+          name: 'Jogo de Lençol Linho',
+          description: 'Lençol queen lavado em linho e algodão no tom areia.',
+          category: 'Quarto',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBWxCPs_LvsltdzofBFGHlvojSgW6RR1N8KcnWNCcmEo9a6nyOkJloXWltsQw2j6uogM47it3uT3vHkJ29tXsR75F8YN7c2_SoJsSUDAAh80o4O3XJrSmC4knyEn3UF7Ke-0kikVxHMv4qNscqgKL-4usBNEpdHrmntNNn1SpFYfDAzfpXlt65trgNEVA2u9oo9FXoKMTyb2eY5vB-m2WXFwUQZZK5DFEAKyHp4NPDGDXD6DESpLDDwXjKW',
+          reservedBy: null,
+          stores: [
+            { name: 'Artex', url: 'https://www.artex.com.br' },
+            { name: 'Camicado', url: 'https://www.camicado.com.br' }
+          ]
+        },
+        {
+          id: 'p5',
+          name: 'Cesto de Roupas Trançado',
+          description: 'Cesto em corda de algodão natural com alças em couro.',
+          category: 'Lavanderia',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDf4Tj4s8miUhNa43bdZ1voOeDmva43dMFTTBL2KycPV_j7sZcXcvZJ9OJfkWWnlcSBiVGtCK3Ahmq5ojHFGpcacTVSyKnInvRj6C4QsjyeNwDd3D3fx1zPhSrE5syjBpfvRoiJz3ibdYWvoJUTkis8AyWWgthKDZeCPrVZMsCoXYNt4YMBJ7iDqS-p10PzQjLiQfHun9zKZrhQTA_0Xsna8mfxYegJlmGwako4q_3dpkQNUvVm6Pg01qL5Iw',
+          reservedBy: 'Lucas Oliveira',
+          stores: [
+            { name: 'Tok&Stok', url: 'https://www.tokstok.com.br' },
+            { name: 'Shopee', url: 'https://shopee.com.br' }
+          ]
+        },
+        {
+          id: 'p6',
+          name: 'Manta Texturizada',
+          description: 'Manta macia para sofá em algodão verde-sálvia e cru.',
+          category: 'Sala',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCqwj2sU9X0mTbmpFvhobqf4dyTHRWwjRrVpeIKhgIzvTgZIkoy1y0HdNUwpsT0hddQ251JFXoTWgsKe-AY0AbO81AfQa5EpKvWQFMmUerkzyU9Ew7-sJzMQkThdFkOUw8jSAf8bzHiVlA_DGM0mB7rr7_0p-xqHewWFtuddCPIfuV_cqYwTdRgHKEvPL8gRF00Iyr99uKP0nCn6iI3_aeonbS-BzQzmn6yWJB22ANLYZO-tZu0ke8Kml0',
+          reservedBy: null,
+          stores: [
+            { name: 'Westwing', url: 'https://www.westwing.com.br' },
+            { name: 'Riachuelo Casa', url: 'https://www.riachuelo.com.br' }
+          ]
+        },
+        {
+          id: 'p7',
+          name: 'Par de Taças de Cristal',
+          description: 'Taças modernas para vinho ou drinks sem pressa.',
+          category: 'Outros',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDmhuIUWr5MNMFC8WQ04VllIBn2m0ovb62UrQ5iDHLcbvqwsE6BXAKZP62xnEDGNDP2q_AtCz1RuYAtQrbnX2XbS_FRKYUxKPFVgmrtx7W_YaprXFmg43tLwj9jNOiuWlUdFoLhkkOeQH-SF7YW2DitcZMDmIf4623QqsuCgsP4llOzJgOOHCS8ztx3udlDWTP5LxBqky1LuG7Gz43TlEZEoLIiuh2scWjiAowqiSDnj22TXYCLa56ZHFg',
+          reservedBy: null,
+          stores: [
+            { name: 'Camicado', url: 'https://www.camicado.com.br' },
+            { name: 'Amazon Brasil', url: 'https://www.amazon.com.br' }
+          ]
+        },
+        {
+          id: 'p8',
+          name: 'Tábua de Acácia & Bowl',
+          description: 'Tábua redonda em madeira acácia com petisqueira cerâmica.',
+          category: 'Cozinha',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAEp8zql09s-C23_7yEdT-mg_FdZTM7uRmeIxr8eHTU86J8D5xDaqNy9L2y6HioqUphE56SX3bGGagOqq1e1LuPnxxrnECJ3FeqRPGVqfdAyO8GFNKnMUREWSDJwlNDmebua3jpqTzGFDSjHVO5qD-ChEDasWBz6aNfD2bG6M1_lKxPGD7FxZuSCjTq_DVtvURoh7IgWn8_tuRKAyHYaYCAwdowgY-kbetvLFP7jPxeAj6ApyZkOBwdWd16',
+          reservedBy: null,
+          stores: [
+            { name: 'Tok&Stok', url: 'https://www.tokstok.com.br' },
+            { name: 'Mercado Livre', url: 'https://www.mercadolivre.com.br' }
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = 'bw_casanova_state_v1';
+      let state = { guest: null, rsvpConfirmed: false, companions: [], reservations: [] };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {}
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let activeCategory = 'Todos';
+      let pendingProductId = null;
+
+      const grid = document.getElementById('gifts-grid');
+      const identifyModal = document.getElementById('modal-identify');
+      const reserveModal = document.getElementById('modal-reserve');
+      const storesModal = document.getElementById('modal-stores');
+      const myGiftsModal = document.getElementById('modal-my-gifts');
+      const navMyGiftsBtn = document.getElementById('nav-my-gifts-btn');
+      const navMyGiftsCount = document.getElementById('nav-my-gifts-count');
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById(btn.getAttribute('data-close-modal')).close();
+        });
+      });
+
+      function isReservedByMe(id) {
+        return (state.reservations || []).includes(id);
+      }
+
+      function updateHeader() {
+        if (state.guest) {
+          navMyGiftsBtn.classList.remove('hidden');
+          navMyGiftsBtn.classList.add('inline-flex');
+          navMyGiftsCount.textContent = String((state.reservations || []).length);
+        }
+      }
+
+      function renderGrid() {
+        const filtered = activeCategory === 'Todos'
+          ? PRODUCTS
+          : PRODUCTS.filter(p => p.category === activeCategory);
+
+        grid.innerHTML = '';
+        filtered.forEach(function (prod) {
+          const reserved = Boolean(prod.reservedBy) || isReservedByMe(prod.id);
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden flex flex-col justify-between transition-transform duration-state-change ease-state-change ' + (reserved ? '' : 'hover:-translate-y-0.5');
+
+          card.innerHTML = `
+            <div>
+              <div class="aspect-square bg-light-surface-container-low overflow-hidden relative">
+                <img src="${prod.image}" alt="${prod.name}" class="w-full h-full object-cover ${reserved ? 'grayscale-[25%] opacity-80' : ''}" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-light-surface/90 text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant/50">${prod.category}</span>
+              </div>
+              <div class="p-4 flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-light-on-surface">${prod.name}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${prod.description}</p>
+              </div>
+            </div>
+            <footer class="px-4 pb-4 pt-2 flex flex-col gap-gutter-xs">
+              ${reserved
+                ? `<button type="button" disabled class="w-full py-2.5 px-3 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-md cursor-not-allowed">Já escolhido ❤️</button>`
+                : `<button type="button" data-action="reserve" data-id="${prod.id}" class="w-full py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Vou levar!</button>`
+              }
+              <button type="button" data-action="stores" data-id="${prod.id}" class="w-full py-2 px-3 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Onde encontrar?</button>
+            </footer>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('category-filters').addEventListener('click', function (e) {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-category');
+        document.querySelectorAll('.filter-chip').forEach(function (c) {
+          const isSelected = c === btn;
+          c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          c.className = isSelected
+            ? 'filter-chip px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+            : 'filter-chip px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/70 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change';
+        });
+        renderGrid();
+      });
+
+      grid.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (!prod) return;
+
+        if (action === 'stores') {
+          document.getElementById('stores-item-name').textContent = prod.name;
+          const list = document.getElementById('stores-list');
+          list.innerHTML = '';
+          prod.stores.forEach(function (store) {
+            const row = document.createElement('a');
+            row.href = store.url;
+            row.target = '_blank';
+            row.rel = 'noopener noreferrer';
+            row.className = 'flex items-center justify-between p-3.5 rounded-lg bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant/50 transition-colors duration-state-change';
+            row.innerHTML = `<span class="font-body text-title-md text-light-on-surface">${store.name}</span><span class="inline-flex items-center gap-1 font-label text-label-md text-light-primary">Acessar <span class="material-symbols-outlined text-[16px]">open_in_new</span></span>`;
+            list.appendChild(row);
+          });
+          storesModal.showModal();
+        } else if (action === 'reserve') {
+          pendingProductId = id;
+          if (!state.guest) {
+            identifyModal.showModal();
+          } else {
+            openReserveModal(prod);
+          }
+        }
+      });
+
+      function openReserveModal(prod) {
+        document.getElementById('reserve-item-name').textContent = prod.name;
+        document.getElementById('reserve-confirm-view').classList.remove('hidden');
+        document.getElementById('reserve-success-view').classList.add('hidden');
+        document.getElementById('reserve-success-view').classList.remove('flex');
+        reserveModal.showModal();
+      }
+
+      document.getElementById('form-identify').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('id-name').value.trim();
+        const phone = document.getElementById('id-phone').value.trim();
+        if (!name || !phone) return;
+        state.guest = { name, phone };
+        saveState();
+        updateHeader();
+        identifyModal.close();
+        if (pendingProductId) {
+          const prod = PRODUCTS.find(p => p.id === pendingProductId);
+          if (prod) openReserveModal(prod);
+        }
+      });
+
+      document.getElementById('confirm-reserve-btn').addEventListener('click', function () {
+        if (!pendingProductId) return;
+        state.reservations = state.reservations || [];
+        if (!state.reservations.includes(pendingProductId)) {
+          state.reservations.push(pendingProductId);
+        }
+        saveState();
+        updateHeader();
+        renderGrid();
+        document.getElementById('reserve-confirm-view').classList.add('hidden');
+        document.getElementById('reserve-success-view').classList.remove('hidden');
+        document.getElementById('reserve-success-view').classList.add('flex');
+      });
+
+      function openMyGiftsModal() {
+        document.getElementById('my-gifts-subtitle').textContent = state.guest
+          ? `Presentes reservados por ${state.guest.name}`
+          : 'Seus presentes reservados';
+        const list = document.getElementById('my-gifts-list');
+        const myItems = PRODUCTS.filter(p => isReservedByMe(p.id));
+        if (myItems.length === 0) {
+          list.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant py-6 text-center">Você ainda não reservou nenhum presente.</p>`;
+        } else {
+          list.innerHTML = '';
+          myItems.forEach(function (prod) {
+            const item = document.createElement('div');
+            item.className = 'flex items-center gap-gutter-sm p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50';
+            item.innerHTML = `
+              <img src="${prod.image}" alt="${prod.name}" class="w-14 h-14 rounded-md object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <p class="font-body text-title-md text-light-on-surface">${prod.name}</p>
+                <div class="flex flex-wrap gap-2 mt-1">
+                  ${prod.stores.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-primary underline">${s.name}</a>`).join('')}
+                </div>
+              </div>
+              <button type="button" data-cancel-id="${prod.id}" class="px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0 hover:opacity-90">
+                Cancelar
+              </button>
+            `;
+            item.querySelector('button[data-cancel-id]').addEventListener('click', function () {
+              state.reservations = (state.reservations || []).filter(id => id !== prod.id);
+              saveState();
+              updateHeader();
+              renderGrid();
+              openMyGiftsModal();
+            });
+            list.appendChild(item);
+          });
+        }
+        myGiftsModal.showModal();
+      }
+
+      navMyGiftsBtn.addEventListener('click', openMyGiftsModal);
+
+      document.getElementById('copy-pix-btn').addEventListener('click', function () {
+        const label = document.getElementById('copy-pix-label');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('brunoewdi.casanova@pix.exemplo').catch(function () {});
+        }
+        label.textContent = 'Chave copiada!';
+        setTimeout(function () { label.textContent = 'Copiar chave PIX'; }, 2200);
+      });
+
+      updateHeader();
+      renderGrid();
+      if (window.location.search.includes('meus-presentes=1') && state.guest) {
+        openMyGiftsModal();
+      }
+    })();
+  </script>
+
+
+</body></html>

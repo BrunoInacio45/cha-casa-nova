@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizar Lista de Presentes — Bruno &amp; Wdi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#435849',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5B7060',
+        'light-on-primary-container': '#DBF3DF',
+        'light-secondary': '#586059',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE5DB',
+        'light-on-secondary-container': '#2A322C',
+        'light-tertiary': '#694B4E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE7E9',
+        'light-on-tertiary-container': '#43292D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F1',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E4E2E0',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DFE4DD',
+        'light-on-surface-variant': '#434843',
+        'light-outline': '#737873',
+        'light-outline-variant': '#C3C8C1',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0EE',
+        'light-inverse-primary': '#B5CCB9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/50">
+      <div class="max-w-6xl mx-auto px-page-margin sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-headline text-title-md text-light-on-surface">Bruno &amp; Wdi</a>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Painel do casal</span>
+        </div>
+
+        <nav aria-label="Navegação administrativa" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">Dashboard</a>
+          <a href="../admin-presentes/AdminPresentes.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">Cadastrar presentes</a>
+          <a href="../admin-convidados/AdminConvidados.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">Lista de convidados</a>
+          <a href="AdminListaPresentes.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Visualizar lista</a>
+        </nav>
+
+        <a href="../convite-inicio/ConviteInicio.html" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          <span>Ver convite</span>
+        </a>
+      </div>
+      <nav aria-label="Navegação administrativa mobile" class="md:hidden border-t border-light-outline-variant/40 px-page-margin py-2 flex items-center gap-gutter-xs overflow-x-auto">
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">Dashboard</a>
+        <a href="../admin-presentes/AdminPresentes.html" class="px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">Cadastrar presentes</a>
+        <a href="../admin-convidados/AdminConvidados.html" class="px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">Lista de convidados</a>
+        <a href="AdminListaPresentes.html" aria-current="page" class="px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm whitespace-nowrap">Visualizar lista</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin sm:px-gutter-lg py-8 sm:py-12">
+
+      <section class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface mb-2">
+            Visualizar lista de presentes
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant">
+            Acompanhe quais presentes estão disponíveis e quem já reservou cada item.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-gutter-md px-4 py-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/60">
+          <span class="font-label text-label-md text-light-on-surface-variant">Reservados:</span>
+          <span class="font-headline text-title-lg text-light-primary tabular-nums">2 de 8</span>
+        </div>
+      </section>
+
+      <!-- Gifts Status Table -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden">
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant/60 bg-light-surface-container-low">
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">Nome do produto</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">Categoria</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">Status</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">Reservado por</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-light-on-surface-variant">Telefone</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant/40">
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Kit Café Passado</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Cozinha</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Disponível</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Jogo de Toalhas Waffle</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Banheiro</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Reservado</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">Mariana Silva</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant tabular-nums">(11) 98412-3309</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Liquidificador Minimalista</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Cozinha</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Disponível</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Jogo de Lençol Linho</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Quarto</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Disponível</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Cesto de Roupas Trançado</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Lavanderia</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Reservado</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">Lucas Oliveira</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant tabular-nums">(11) 97234-8810</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Manta Texturizada</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Sala</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Disponível</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Par de Taças de Cristal</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Outros</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Disponível</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                <td class="py-3.5 px-4 font-body text-body-md font-medium text-light-on-surface">Tábua de Acácia &amp; Bowl</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">Cozinha</td>
+                <td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Disponível</span></td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-light-outline">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bruno &amp; Wdi — Chá de Casa Nova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#435849',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5B7060',
+        'light-on-primary-container': '#DBF3DF',
+        'light-secondary': '#586059',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE5DB',
+        'light-on-secondary-container': '#2A322C',
+        'light-tertiary': '#694B4E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE7E9',
+        'light-on-tertiary-container': '#43292D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F1',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E4E2E0',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DFE4DD',
+        'light-on-surface-variant': '#434843',
+        'light-outline': '#737873',
+        'light-outline-variant': '#C3C8C1',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0EE',
+        'light-inverse-primary': '#B5CCB9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    dialog::backdrop {
+      background-color: rgba(27, 28, 26, 0.45);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Public Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/40">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="ConviteInicio.html" class="font-headline text-title-md text-light-on-surface tracking-tight flex items-center gap-gutter-xs">
+          <span>Bruno &amp; Wdi</span>
+        </a>
+        <nav aria-label="Navegação principal" class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <a href="ConviteInicio.html" aria-current="page" class="px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md transition-colors duration-state-change">
+            Início
+          </a>
+          <a href="../lista-presentes/ListaDePresentes.html" class="px-3 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            Lista de presentes
+          </a>
+          <button id="nav-my-gifts-btn" type="button" class="hidden px-3 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change items-center gap-1">
+            <span>Meus presentes</span>
+            <span id="nav-my-gifts-count" class="inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Hero / Primeira Dobra -->
+      <section class="max-w-3xl mx-auto px-page-margin sm:px-gutter-lg pt-12 pb-10 sm:pt-20 sm:pb-14 text-center animate-fade-up relative">
+        <!-- Subtle geometric doodle accent -->
+        <div class="flex justify-center mb-5" aria-hidden="true">
+          <svg width="72" height="24" viewBox="0 0 72 24" fill="none" class="text-light-primary">
+            <path d="M4 16C12 6 20 6 28 14C36 22 44 4 52 12C58 18 64 10 68 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="36" cy="5" r="2.5" fill="currentColor" opacity="0.6"></circle>
+          </svg>
+        </div>
+
+        <p class="font-label text-label-md uppercase tracking-widest text-light-primary mb-3">
+          Chá de Casa Nova
+        </p>
+
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface tracking-tight mb-4">
+          BRUNO &amp; WDI
+        </h1>
+
+        <p class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance mb-4">
+          Um novo capítulo, uma casa cheia de histórias.
+        </p>
+
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl mx-auto text-pretty mb-8">
+          Temos um novo cantinho e queremos celebrar esse momento com pessoas especiais. E você faz parte dessa história!
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button id="hero-rsvp-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">celebration</span>
+            <span data-design-text-token="label-lg">Confirmar presença</span>
+          </button>
+
+          <a href="../lista-presentes/ListaDePresentes.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
+            <span>Explorar lista de presentes</span>
+          </a>
+        </div>
+
+        <!-- Identified guest pill -->
+        <div id="guest-status-banner" class="hidden mt-6 inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-secondary-container/70 text-light-on-secondary-container font-body text-body-md">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>
+          <span id="guest-status-text"></span>
+        </div>
+      </section>
+
+      <!-- Subtle Divider -->
+      <div class="max-w-3xl mx-auto px-page-margin sm:px-gutter-lg">
+        <div class="h-px bg-light-outline-variant/40"></div>
+      </div>
+
+      <!-- Event Details Section -->
+      <section class="max-w-3xl mx-auto px-page-margin sm:px-gutter-lg py-10 sm:py-14">
+        <div class="bg-light-surface-container-low border border-light-outline-variant/60 rounded-xl p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-gutter-md mb-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Quando e onde</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance">Anota na agenda para não perder nada</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/50 flex items-center justify-center text-light-primary shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">event</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mb-6">
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-[20px] mt-0.5 shrink-0" aria-hidden="true">calendar_today</span>
+              <div>
+                <p class="font-label text-label-md text-light-outline">Data e horário</p>
+                <p class="font-body text-title-md text-light-on-surface mt-0.5">09 de janeiro de 2027</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A partir das 17h</p>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-[20px] mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+              <div>
+                <p class="font-label text-label-md text-light-outline">Local</p>
+                <p class="font-body text-title-md text-light-on-surface mt-0.5">Debran Residence</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Rua Honório Pires França, 427</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-4 border-t border-light-outline-variant/40">
+            <!-- Beverage friendly note -->
+            <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-light-tertiary text-[20px] shrink-0" aria-hidden="true">local_bar</span>
+              <p class="font-body text-body-md text-pretty">
+                Fique à vontade para levar sua bebida alcoólica preferida!
+              </p>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Hon%C3%B3rio+Pires+Fran%C3%A7a,+427" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span>Abrir no Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gift List Invitation Section -->
+      <section class="max-w-3xl mx-auto px-page-margin sm:px-gutter-lg pb-14 sm:pb-20">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-6 sm:p-10 text-center flex flex-col items-center">
+          <div class="w-11 h-11 rounded-full bg-light-secondary-container/70 text-light-primary flex items-center justify-center mb-4" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px]">redeem</span>
+          </div>
+
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-3 text-balance">
+            Sua presença é o nosso maior presente.
+          </h2>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-lg text-pretty mb-7">
+            Mas, se quiser nos presentear também, preparamos uma listinha com algumas sugestões. Fique à vontade para conhecer!
+          </p>
+
+          <a href="../lista-presentes/ListaDePresentes.html" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span>Explorar lista de presentes</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-low/50 py-6">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+        <p class="font-body text-body-md">Bruno &amp; Wdi · Chá de Casa Nova · 09 jan 2027</p>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+          <span>Área do casal</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Identificação do Convidado -->
+  <dialog id="modal-identify" class="w-[calc(100%-2rem)] max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 text-light-on-surface shadow-lg m-auto">
+    <form id="form-identify" class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Antes de continuar</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Preencha seu nome e telefone para confirmarmos sua presença.
+          </p>
+        </div>
+        <button type="button" data-close-modal="modal-identify" aria-label="Fechar janela" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="id-name" class="font-label text-label-md text-light-on-surface">Nome completo</label>
+          <input id="id-name" type="text" required placeholder="Ex.: Ana Clara Souza" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="id-phone" class="font-label text-label-md text-light-on-surface">Telefone com DDD</label>
+          <input id="id-phone" type="tel" required placeholder="(11) 99999-9999" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-2">
+        <button type="button" data-close-modal="modal-identify" class="px-4 py-2.5 rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container">
+          Cancelar
+        </button>
+        <button type="submit" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Continuar
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal: Confirmação de Presença (RSVP) -->
+  <dialog id="modal-rsvp" class="w-[calc(100%-2rem)] max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 text-light-on-surface shadow-lg m-auto">
+    <div id="rsvp-form-view" class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Confirmar presença</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Olá, <span id="rsvp-guest-name" class="font-semibold text-light-on-surface"></span>! Vai levar acompanhantes?
+          </p>
+        </div>
+        <button type="button" data-close-modal="modal-rsvp" aria-label="Fechar janela" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <label for="companion-input" class="font-label text-label-md text-light-on-surface">Acompanhantes (opcional)</label>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="companion-input" type="text" placeholder="Nome do acompanhante" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          <button id="add-companion-btn" type="button" class="px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-variant shrink-0">
+            Adicionar
+          </button>
+        </div>
+        <div id="companions-list" class="flex flex-wrap gap-gutter-xs mt-1"></div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-2">
+        <button type="button" data-close-modal="modal-rsvp" class="px-4 py-2.5 rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container">
+          Cancelar
+        </button>
+        <button id="confirm-rsvp-btn" type="button" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Confirmar presença
+        </button>
+      </footer>
+    </div>
+
+    <div id="rsvp-success-view" class="hidden flex-col items-center text-center gap-gutter-md py-4">
+      <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">celebration</span>
+      </div>
+      <div>
+        <h3 class="font-headline text-headline-md text-light-on-surface mb-2">Presença confirmada!</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Que alegria saber que você estará com a gente! Já estamos ansiosos para comemorar!
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-gutter-sm w-full pt-2">
+        <a href="../lista-presentes/ListaDePresentes.html" class="flex-1 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg text-center hover:bg-light-primary-container">
+          Ver lista de presentes
+        </a>
+        <button type="button" data-close-modal="modal-rsvp" class="px-5 py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'bw_casanova_state_v1';
+      let state = { guest: null, rsvpConfirmed: false, companions: [], reservations: [] };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {}
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      const identifyModal = document.getElementById('modal-identify');
+      const rsvpModal = document.getElementById('modal-rsvp');
+      const heroRsvpBtn = document.getElementById('hero-rsvp-btn');
+      const navMyGiftsBtn = document.getElementById('nav-my-gifts-btn');
+      const navMyGiftsCount = document.getElementById('nav-my-gifts-count');
+      const guestStatusBanner = document.getElementById('guest-status-banner');
+      const guestStatusText = document.getElementById('guest-status-text');
+
+      function updateUI() {
+        if (state.guest) {
+          navMyGiftsBtn.classList.remove('hidden');
+          navMyGiftsBtn.classList.add('inline-flex');
+          navMyGiftsCount.textContent = String((state.reservations || []).length);
+          if (state.rsvpConfirmed) {
+            guestStatusBanner.classList.remove('hidden');
+            guestStatusBanner.classList.add('inline-flex');
+            const total = 1 + (state.companions || []).length;
+            guestStatusText.textContent = `Presença confirmada para ${state.guest.name} (${total} ${total === 1 ? 'pessoa' : 'pessoas'})`;
+          }
+        }
+      }
+
+      navMyGiftsBtn.addEventListener('click', function () {
+        window.location.href = '../lista-presentes/ListaDePresentes.html?meus-presentes=1';
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById(btn.getAttribute('data-close-modal')).close();
+        });
+      });
+
+      function openRsvpModal() {
+        document.getElementById('rsvp-guest-name').textContent = state.guest.name.split(' ')[0];
+        document.getElementById('rsvp-form-view').classList.remove('hidden');
+        document.getElementById('rsvp-success-view').classList.add('hidden');
+        document.getElementById('rsvp-success-view').classList.remove('flex');
+        renderCompanions();
+        rsvpModal.showModal();
+      }
+
+      heroRsvpBtn.addEventListener('click', function () {
+        if (!state.guest) {
+          identifyModal.showModal();
+        } else {
+          openRsvpModal();
+        }
+      });
+
+      document.getElementById('form-identify').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('id-name').value.trim();
+        const phone = document.getElementById('id-phone').value.trim();
+        if (!name || !phone) return;
+        state.guest = { name, phone };
+        saveState();
+        updateUI();
+        identifyModal.close();
+        openRsvpModal();
+      });
+
+      function renderCompanions() {
+        const container = document.getElementById('companions-list');
+        container.innerHTML = '';
+        (state.companions || []).forEach(function (comp, idx) {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-gutter-xs pl-3.5 pr-2 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md';
+          chip.innerHTML = `<span>${comp}</span><button type="button" aria-label="Remover ${comp}" class="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-light-on-secondary-container/10"><span class="material-symbols-outlined text-[14px]">close</span></button>`;
+          chip.querySelector('button').addEventListener('click', function () {
+            state.companions.splice(idx, 1);
+            saveState();
+            renderCompanions();
+          });
+          container.appendChild(chip);
+        });
+      }
+
+      document.getElementById('add-companion-btn').addEventListener('click', function () {
+        const input = document.getElementById('companion-input');
+        const val = input.value.trim();
+        if (!val) return;
+        state.companions = state.companions || [];
+        state.companions.push(val);
+        input.value = '';
+        saveState();
+        renderCompanions();
+      });
+
+      document.getElementById('confirm-rsvp-btn').addEventListener('click', function () {
+        state.rsvpConfirmed = true;
+        saveState();
+        updateUI();
+        document.getElementById('rsvp-form-view').classList.add('hidden');
+        document.getElementById('rsvp-success-view').classList.remove('hidden');
+        document.getElementById('rsvp-success-view').classList.add('flex');
+      });
+
+      updateUI();
+    })();
+  </script>
+
+
+</body></html>
