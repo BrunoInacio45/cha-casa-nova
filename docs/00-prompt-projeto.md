@@ -188,7 +188,7 @@ Utilize como referência os textos abaixo, adaptando apenas o necessário para m
 
 **Chamada para a lista:**
 
-"Sua presença é o nosso maior presente. Mas, se quiser nos presentear também, preparamos uma listinha com algumas sugestões. Fique à vontade para conhecer!"
+"Sua presença é o nosso presente. Mas, se quiser nos presentear também, preparamos uma listinha com algumas sugestões. Fique à vontade para conhecer!"
 
 A lista de presentes deve ser acessada por um botão ou chamada visual que leve à página `/presentes`.
 

@@ -135,7 +135,7 @@ export function Home() {
           </div>
 
           <h2 className="font-headline text-headline-md text-light-on-surface mb-3 text-balance">
-            Sua presença é o nosso maior presente.
+            Sua presença é o nosso presente.
           </h2>
 
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-lg text-pretty mb-7">
