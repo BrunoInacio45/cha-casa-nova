@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useGuest } from '@/contexts/GuestContext';
 import { useAsync } from '@/hooks/useAsync';
 import { listGifts } from '@/services/gifts';
+import { getEventSettings } from '@/services/settings';
 import { GiftCard } from '@/components/public/GiftCard';
 import { IdentifyModal } from '@/components/public/IdentifyModal';
 import { ReserveModal } from '@/components/public/ReserveModal';
 import { StoresModal } from '@/components/public/StoresModal';
-import { PixSection } from '@/components/public/PixSection';
+import { PixSection, PixShortcut } from '@/components/public/PixSection';
 import { GiftFiltersBar } from '@/components/public/GiftFiltersBar';
 import { applyGiftFilters, DEFAULT_FILTERS, type GiftFilters } from '@/lib/giftFilters';
 import { StateMessage } from '@/components/ui/States';
@@ -26,6 +27,8 @@ function byCategoryOrder(a: { name: string }, b: { name: string }): number {
 export function Gifts() {
   const { token, deviceProfile, ready, giftsVersion } = useGuest();
   const { data: gifts, loading, error, reload } = useAsync(() => listGifts(token), [token, ready, giftsVersion]);
+
+  const { data: eventSettings } = useAsync(getEventSettings, []);
 
   const [filters, setFilters] = useState<GiftFilters>(DEFAULT_FILTERS);
   const [pending, setPending] = useState<Gift | null>(null); // clicou em "Vou levar!" e falta se identificar
@@ -80,6 +83,8 @@ export function Gifts() {
         <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
           Separamos algumas sugestões de coisas que vão fazer parte dessa nova fase. Escolha o que mais gostar!
         </p>
+        {/* Só depois da lista carregar: antes disso o PIX ainda muda de posição durante a rolagem. */}
+        {!firstLoad && <PixShortcut settings={eventSettings} />}
       </section>
 
       {(gifts ?? []).length > 0 && (
@@ -128,7 +133,7 @@ export function Gifts() {
         )}
       </section>
 
-      <PixSection />
+      <PixSection settings={eventSettings} />
 
       <IdentifyModal
         open={identifyOpen}
