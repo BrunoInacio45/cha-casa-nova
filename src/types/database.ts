@@ -102,6 +102,8 @@ export interface Database {
         Returns: string;
       };
       admin_delete_product: { Args: { p_id: string }; Returns: string };
+      admin_cancel_reservation: { Args: { p_product_id: string }; Returns: string };
+      admin_cancel_rsvp: { Args: { p_rsvp_id: string }; Returns: string };
     };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };

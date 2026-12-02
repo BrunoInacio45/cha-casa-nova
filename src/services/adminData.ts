@@ -41,3 +41,29 @@ export async function listAdminGiftStatus(): Promise<AdminGiftRow[]> {
     };
   });
 }
+
+/** 'not_found': o registro já tinha sido removido (pelo próprio convidado ou em outra aba). */
+export type CancelOutcome = 'canceled' | 'not_found';
+
+function toCancelOutcome(data: unknown): CancelOutcome {
+  if (data !== 'canceled' && data !== 'not_found') {
+    throw new AppError('Resposta inesperada do servidor.', 'bad_response');
+  }
+  return data;
+}
+
+export async function cancelReservationAsAdmin(productId: string): Promise<CancelOutcome> {
+  const { data } = check(
+    await supabase.rpc('admin_cancel_reservation', { p_product_id: productId }),
+    'Não foi possível remover a reserva.',
+  );
+  return toCancelOutcome(data);
+}
+
+export async function cancelRsvpAsAdmin(rsvpId: string): Promise<CancelOutcome> {
+  const { data } = check(
+    await supabase.rpc('admin_cancel_rsvp', { p_rsvp_id: rsvpId }),
+    'Não foi possível remover a confirmação.',
+  );
+  return toCancelOutcome(data);
+}

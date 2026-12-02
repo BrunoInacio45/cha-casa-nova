@@ -1,5 +1,10 @@
+import { useState } from 'react';
 import { useAsync } from '@/hooks/useAsync';
-import { listAdminGiftStatus } from '@/services/adminData';
+import { useToast } from '@/contexts/ToastContext';
+import { toAppError } from '@/lib/errors';
+import { cancelReservationAsAdmin, listAdminGiftStatus } from '@/services/adminData';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { btn } from '@/components/ui/styles';
 import { AdminPageTitle, TotalPill } from '@/components/admin/AdminLayout';
 import { DataTable, td, tdMuted } from '@/components/admin/DataTable';
 import type { AdminGiftRow } from '@/types/domain';
@@ -15,6 +20,21 @@ const STATUS: Record<AdminGiftRow['status'], { label: string; cls: string }> = {
 export function AdminGiftList() {
   const { data, loading, error, reload } = useAsync(listAdminGiftStatus, []);
   const reserved = (data ?? []).filter((r) => r.status === 'reserved').length;
+  const toast = useToast();
+  const [toRemove, setToRemove] = useState<AdminGiftRow | null>(null);
+
+  async function confirmRemove() {
+    if (!toRemove) return;
+    try {
+      const outcome = await cancelReservationAsAdmin(toRemove.productId);
+      if (outcome === 'canceled') toast.success('Reserva removida.');
+      else toast.info('Essa reserva já tinha sido removida.');
+      reload();
+    } catch (e) {
+      toast.error(toAppError(e, 'Não foi possível remover a reserva.').message);
+    }
+    setToRemove(null);
+  }
 
   return (
     <>
@@ -24,7 +44,8 @@ export function AdminGiftList() {
         aside={data && <TotalPill label="Reservados:" value={`${reserved} de ${data.length}`} />}
       />
       <DataTable
-        columns={['Nome do produto', 'Categoria', 'Status']}
+        columns={['Nome do produto', 'Categoria', 'Status', 'Ações']}
+        rightAligned={[3]}
         state={{ loading: loading && !data, error: error && !data ? error : null, empty: !!data && data.length === 0, reload }}
         emptyText="Nenhum presente cadastrado ainda."
       >
@@ -38,9 +59,30 @@ export function AdminGiftList() {
                 <span className={`${badge} ml-1.5 bg-light-surface-container text-light-on-surface-variant`}>Oculto</span>
               )}
             </td>
+            <td className="py-3.5 px-4 text-right">
+              {r.status === 'reserved' && (
+                <button type="button" aria-label={`Remover reserva de ${r.productName}`} onClick={() => setToRemove(r)} className={`${btn.danger} whitespace-nowrap`}>
+                  Remover reserva
+                </button>
+              )}
+            </td>
           </tr>
         ))}
       </DataTable>
+      <ConfirmDialog
+        open={!!toRemove}
+        danger
+        title="Remover reserva?"
+        description={
+          <p>
+            A reserva de <strong>{toRemove?.productName}</strong> será removida
+            {toRemove?.active ? ' e o presente volta a ficar disponível na lista.' : '. O presente continua oculto.'}
+          </p>
+        }
+        confirmLabel="Remover"
+        onConfirm={confirmRemove}
+        onClose={() => setToRemove(null)}
+      />
     </>
   );
 }

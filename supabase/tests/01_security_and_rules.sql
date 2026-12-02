@@ -404,4 +404,45 @@ select test.ok((select count(*) from public.list_my_gifts('ZZZZZZZZZZZZZZZZZZZZZ
 reset role;
 select test.ok((select count(*) from public.guests) = 2, 'nenhum cadastro novo foi criado');
 
+-- ---------- admin remove reserva e confirmação (item por item, sem apagar linhas) ----------
+reset role; select set_config('request.jwt.claims', '', false); set role anon;
+select public.reserve_gift('ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ', :'p2') ->> 'status' as adm_res \gset
+select public.save_rsvp(:tokA, array['Acompanhante Teste']) ->> 'status' as adm_rsvp \gset
+select test.ok(:'adm_res' = 'reserved' and :'adm_rsvp' = 'ok', 'preparo da remoção pelo admin');
+do $$ begin
+  begin perform public.admin_cancel_reservation(gen_random_uuid()); raise exception 'FALHA: anon removeu reserva';
+  exception when insufficient_privilege then null; end;
+  begin perform public.admin_cancel_rsvp(gen_random_uuid()); raise exception 'FALHA: anon removeu confirmação';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role; set role authenticated;
+select test.jwt('00000000-0000-0000-0000-0000000000b2');
+do $$ begin
+  begin perform public.admin_cancel_reservation(gen_random_uuid()); raise exception 'FALHA: não-admin removeu reserva';
+  exception when insufficient_privilege then null; end;
+  begin perform public.admin_cancel_rsvp(gen_random_uuid()); raise exception 'FALHA: não-admin removeu confirmação';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+select count(*) as n_res from public.reservations \gset
+select count(*) as n_rsvp from public.rsvps \gset
+select r.id as adm_rsvp_id from public.rsvps r join public.guests g on g.id = r.guest_id
+  where g.private_token_hash = private.hash_token(:tokA) \gset
+set role authenticated;
+select test.jwt('00000000-0000-0000-0000-0000000000a1');
+select public.admin_cancel_reservation(:'p2') as c1 \gset
+select public.admin_cancel_reservation(:'p2') as c2 \gset
+select public.admin_cancel_rsvp(:'adm_rsvp_id') as c3 \gset
+select public.admin_cancel_rsvp(:'adm_rsvp_id') as c4 \gset
+select test.ok(:'c1' = 'canceled' and :'c2' = 'not_found', 'admin remove a reserva uma única vez');
+select test.ok(:'c3' = 'canceled' and :'c4' = 'not_found', 'admin remove a confirmação uma única vez');
+select test.ok(not exists (select 1 from public.admin_list_rsvps() where rsvp_id = :'adm_rsvp_id'), 'sai da lista de convidados');
+reset role;
+select test.ok((select count(*) from public.reservations) = :n_res and (select count(*) from public.rsvps) = :n_rsvp, 'nenhuma linha apagada');
+select set_config('request.jwt.claims', '', false); set role anon;
+select test.ok((select not is_reserved from public.list_gifts(null) where id = :'p2'), 'presente volta a ficar disponível');
+select public.save_rsvp(:tokA) ->> 'status' as reconf \gset
+select test.ok(:'reconf' = 'ok', 'convidado pode confirmar de novo');
+reset role;
+
 \echo 'OK: seguranca e regras'

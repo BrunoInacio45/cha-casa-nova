@@ -16,8 +16,8 @@ Site do chá de casa nova: convite, confirmação de presença (RSVP), lista de 
 **Área administrativa (`/admin`, login com e-mail e senha)**
 - Dashboard com 4 indicadores e atalhos; configuração da chave PIX e do QR Code.
 - `/admin/presentes`: cadastro, edição e exclusão de presentes, categorias, upload de imagem ou URL e vários links de lojas por presente.
-- `/admin/convidados`: quem confirmou, telefone, acompanhantes e total de pessoas.
-- `/admin/lista`: status de cada presente (disponível / reservado / oculto), sem mostrar quem reservou.
+- `/admin/convidados`: quem confirmou, telefone, acompanhantes e total de pessoas, com botão para remover uma confirmação.
+- `/admin/lista`: status de cada presente (disponível / reservado / oculto), sem mostrar quem reservou, com botão para remover uma reserva.
 
 ## Pré-requisitos
 
@@ -51,8 +51,9 @@ Variáveis de ambiente (`.env`):
    4. `20261124120300_storage.sql` bucket `gift-images` e suas políticas
    5. `20261128120000_estimated_price.sql` campo **preço estimado** dos presentes
    6. `20261128130000_anonymous_reservations.sql` **reservas anônimas** (o banco deixa de guardar quem reservou)
+   7. `20261202120000_admin_cancel.sql` o admin pode **remover** reservas e confirmações de presença
 
-   > **Projeto já em uso?** Rode **apenas** os arquivos que ainda não rodou (5 e 6) no SQL Editor. Eles só acrescentam colunas opcionais e recriam funções; nenhum dado é alterado ou apagado.
+   > **Projeto já em uso?** Rode **apenas** os arquivos que ainda não rodou (5, 6 e 7) no SQL Editor. Eles só acrescentam colunas opcionais e criam ou recriam funções; nenhum dado é alterado ou apagado.
 2. **Desligar o cadastro público.** Authentication → Sign In / Providers → Email → desative **Allow new users to sign up** (e mantenha os outros provedores desligados). Assim ninguém consegue criar conta no seu projeto.
 3. **Criar o administrador.** Authentication → Users → **Add user** → informe e-mail e senha (marque *Auto Confirm User*). Depois, no SQL Editor:
    ```sql
